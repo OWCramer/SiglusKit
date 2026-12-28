@@ -4,8 +4,14 @@ SiglusEngine games in [Shiori](https://github.com/OWCramer/shiori), on [siglus_r
 
 It plays games you own; no game content is included.
 
+Add `https://github.com/OWCramer/SiglusKit.git` in Xcode or in a `Package.swift` and use the `CSiglus` product. The engine comes with it, prebuilt for iOS and the iOS simulator (arm64), and Xcode embeds it.
+
+## Building
+
+Only needed to change the engine: the package uses `Vendor/ShioriSiglus.xcframework` instead of the released one when it's there.
+
 - `Sources/CSiglus`: the engine's C interface for Swift.
-- `Scripts/siglus`: fetches siglus_rs at a pinned commit, applies `patches/`, and builds `Vendor/ShioriSiglus.xcframework` (one dynamic framework per slice), which the app embeds.
+- `Scripts/siglus`: fetches siglus_rs at a pinned commit, applies `patches/`, and builds `Vendor/ShioriSiglus.xcframework` (one dynamic framework per slice).
 
 Needs Rust with the iOS targets (`rustup target add aarch64-apple-ios aarch64-apple-ios-sim`).
 
@@ -13,6 +19,8 @@ Needs Rust with the iOS targets (`rustup target add aarch64-apple-ios aarch64-ap
 Scripts/siglus/fetch-siglus.sh
 Scripts/siglus/build-ios-framework.sh
 ```
+
+To release, run the Release workflow with a version: it builds the engine, writes its checksum into `Package.swift`, and publishes it with the source it was built from.
 
 ## Licence
 
