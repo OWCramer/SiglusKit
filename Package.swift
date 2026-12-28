@@ -30,6 +30,6 @@ let package = Package(
         // Written by the Release workflow.
         builtLibrary("ShioriSiglus",
                      version: "0.1.3",
-                     checksum: "0000000000000000000000000000000000000000000000000000000000000000"),
+                     checksum: "59672942413af5737cc3f59f5a7d9c6ecb1076fff5abca4bc6460364a00fc46c"),
     ]
 )
